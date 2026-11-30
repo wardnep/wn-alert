@@ -98,8 +98,8 @@ def is_time_alert_enabled():
         return False
 
 def check_time_alerts(state, now):
-    """เตือน 30 วินาทีก่อนแท่ง 5m ปิด เมื่อเปิดสวิตช์ไว้"""
-    if now.minute % 5 != 4 or now.second < 30:
+    """เตือน 15 วินาทีก่อนแท่ง 5m ปิด เมื่อเปิดสวิตช์ไว้"""
+    if now.minute % 5 != 4 or now.second < 45:
         return
 
     if not is_time_alert_enabled():
@@ -126,12 +126,13 @@ def check_time_alerts(state, now):
     state["time_alert_sent"] = sorted(sent_ids)
 
 def sleep_until_next_check():
-    """ตรวจทุก 30 วินาที เพื่อให้จับเวลาส่งแจ้งเตือน :04:30 ได้"""
+    """ตรวจทุก 15 วินาที เพื่อให้จับเวลาส่งแจ้งเตือน :04:45 ได้"""
     now = datetime.now(ZoneInfo("Asia/Bangkok"))
-    if now.second < 30:
-        next_run = now.replace(second=30, microsecond=0)
-    else:
+    next_second = ((now.second // 15) + 1) * 15
+    if next_second == 60:
         next_run = now.replace(second=0, microsecond=0) + timedelta(minutes=1)
+    else:
+        next_run = now.replace(second=next_second, microsecond=0)
     wait_seconds = (next_run - now).total_seconds()
     time.sleep(max(0, wait_seconds))
 

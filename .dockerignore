@@ -1,0 +1,13 @@
+.git
+.env
+.venv
+venv
+__pycache__
+*.py[cod]
+*.bak.py
+state.json
+state.json.tmp
+debug.py
+composer.json
+composer.lock
+Envoy.blade.php

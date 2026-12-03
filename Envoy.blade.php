@@ -5,8 +5,6 @@
 	cd /var/www/wn-alert
 	GIT_SSH_COMMAND="ssh -i ~/.ssh/id_ed25519_deploy -o StrictHostKeyChecking=no" \
 	git pull --ff-only
-	python3 -m venv .venv
-	.venv/bin/pip install -r requirements.txt
-	sudo systemctl restart xau-alert
-	sudo systemctl status xau-alert --no-pager
+	docker compose up -d --build xauusd-alert
+	docker compose ps xauusd-alert
 @endtask
